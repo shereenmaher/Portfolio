@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <script src="http://kit.fontawesome.com/a2e1216628.js" crossorigin="anonymous"></script>  <!--I used fontawesme to get the icons-->
+    <link rel="stylesheet" href="style.css">
+    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+    
+    
+</head>
+<body>
+    <button class="display-mode" onclick="myFunction()">Display mode</button>
+    <!--start of page navbar(header)-->
+    <div class="navbar"> 
+        <h1>Shereen Abu Awwad</h1>
+        <!--start of navbar list-->
+        <div class="list">
+            <ul>
+                <li id="about-link" >About</li>
+                <li id="skills-link" >Skills</li>
+                <li id="projects-link" >Projects</li>
+                <li id="contact-link">Contact</li>
+                <li id="message-link">Message</li>
+      
+            </ul><!--end of navbar list-->
+        </div>
+    </div><!--end of navbar-->
+    <!--start of About-->
+    <div class="about" id="navigate-about">
+        <div class="column-l">
+            <h2>Full Stack Developer</h2>
+            <img src="./statics/shereen.png" alt="shereen">
+        </div>
+        <div class="column-r">
+            <h2>Who Am I?</h2>
+            <p>Full Stack Developer skilled in modern web technologies,<br> building responsive front-end interfaces and robust back-end systems.<br> Passionate about clean code, problem-solving, and creating applications<br> that provide great user experiences.</p>
+        </div>
+    </div> <!--end of About-->
+    <!--start of skills-->
+    <div class="skills" id="navigate-skills">
+        <h2>Technical skills</h2>
+        <div class="skills-btn">
+            <button>HTML</button>
+            <button>CSS</button>
+        </div>
+        <div class="skills-btn">
+            <button>JavaScript</button>
+            <button>Python</button>
+        </div>
+        
+    </div><!--end of skills-->
+
+    <!--start of projects-->
+    <div class="projects" id="navigate-projects">
+        <h2>Projects</h2>
+        <div class="project-cards">
+        <div class="project">
+            <h4>Portfolio</h3>
+            <p>A fully responsive portfolio website designed<br> and developed using HTML, CSS, and JavaScript.<br><br> It features a clean and modern layout, smooth navigation, and interactive elements to enhance user experience</p>
+        </div>
+        <div class="project">
+            <h4>Dojo weather</h3>
+            <p>A “Dojo Weather” web application built using HTML, CSS, and JavaScript that provides real-time weather updates in a clean and user-friendly interface.</p>
+        </div>
+        </div>
+    </div><!--end of projects-->
+
+    <!--start of contact me-->
+    <div class="contact" id="navigate-contact">
+        <h2>Contact Me</h2>
+        <div class="contact-accounts">
+            <div>
+                <i class="fa-brands fa-github"></i>
+                <a class="link-style" href="https://github.com/shereenmaher" target="_blank">mygithub</a>
+            </div>
+            <div>
+                <i class="fa-brands fa-linkedin"></i>
+                <a class="link-style" href="https://www.linkedin.com/in/shereen-abu-awwad/" target="_blank">my linkedin</a>
+            </div>
+            <div>
+                <i class="fa-solid fa-envelope"></i>
+                <a class="link-style" href="mailto:shereenaboawad1996@gmail.com" target="_blank">my email</a>
+            </div>
+         </div>
+    </div><!--end of contact me-->
+    <!--start of messgae-->
+     <div class="message-div" id="navigate-message">
+        <h2>Send Me A Message</h2>
+        <div>
+            <div class="name-email">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" placeholder="Your Name">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" placeholder="Your Email">
+            </div>
+            <div class="message-style">
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" placeholder="Message" cols="51" rows="10"></textarea>
+            </div>
+            <button class="send">Send Message</button>
+        </div>
+    </div><!--end of messgae-->
+        
+    <script src="main.js"></script>
+</body>
+</html>
