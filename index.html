@@ -1,108 +1,527 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio</title>
-    <script src="http://kit.fontawesome.com/a2e1216628.js" crossorigin="anonymous"></script>  <!--I used fontawesme to get the icons-->
+    <meta name="description" content="Shereen Abu Awwad - Full Stack Developer specializing in Python, Django, and modern web applications.">
+
+    <title>Shereen Abu Awwad | Full Stack Developer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-    <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-    
-    
+
+    <!-- JavaScript -->
+    <script src="main.js" defer></script>
 </head>
+
 <body>
-    <button class="display-mode" onclick="myFunction()">Display mode</button>
-    <!--start of page navbar(header)-->
-    <div class="navbar"> 
-        <h1>Shereen Abu Awwad</h1>
-        <!--start of navbar list-->
-        <div class="list">
-            <ul>
-                <li id="about-link" >About</li>
-                <li id="skills-link" >Skills</li>
-                <li id="projects-link" >Projects</li>
-                <li id="contact-link">Contact</li>
-                <li id="message-link">Message</li>
-      
-            </ul><!--end of navbar list-->
-        </div>
-    </div><!--end of navbar-->
-    <!--start of About-->
-    <div class="about" id="navigate-about">
-        <div class="column-l">
-            <h2>Full Stack Developer</h2>
-            <img src="./statics/shereen.png" alt="shereen">
-        </div>
-        <div class="column-r">
-            <h2>Who Am I?</h2>
-            <p>Full Stack Developer skilled in modern web technologies,<br> building responsive front-end interfaces and robust back-end systems.<br> Passionate about clean code, problem-solving, and creating applications<br> that provide great user experiences.</p>
-        </div>
-    </div> <!--end of About-->
-    <!--start of skills-->
-    <div class="skills" id="navigate-skills">
-        <h2>Technical skills</h2>
-        <div class="skills-btn">
-            <button>HTML</button>
-            <button>CSS</button>
-        </div>
-        <div class="skills-btn">
-            <button>JavaScript</button>
-            <button>Python</button>
-        </div>
-        
-    </div><!--end of skills-->
 
-    <!--start of projects-->
-    <div class="projects" id="navigate-projects">
-        <h2>Projects</h2>
-        <div class="project-cards">
-        <div class="project">
-            <h4>Portfolio</h3>
-            <p>A fully responsive portfolio website designed<br> and developed using HTML, CSS, and JavaScript.<br><br> It features a clean and modern layout, smooth navigation, and interactive elements to enhance user experience</p>
-        </div>
-        <div class="project">
-            <h4>Dojo weather</h3>
-            <p>A “Dojo Weather” web application built using HTML, CSS, and JavaScript that provides real-time weather updates in a clean and user-friendly interface.</p>
-        </div>
-        </div>
-    </div><!--end of projects-->
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="nav-container">
 
-    <!--start of contact me-->
-    <div class="contact" id="navigate-contact">
-        <h2>Contact Me</h2>
-        <div class="contact-accounts">
-            <div>
-                <i class="fa-brands fa-github"></i>
-                <a class="link-style" href="https://github.com/shereenmaher" target="_blank">mygithub</a>
+            <a href="#home" class="logo">
+                Shereen<span>.</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button id="theme-toggle" class="theme-toggle"
+                        aria-label="Switch to dark mode"
+                        title="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <button id="menu-toggle" class="menu-toggle"
+                        aria-label="Open navigation menu"
+                        aria-expanded="false"
+                        aria-controls="nav-links">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
-            <div>
-                <i class="fa-brands fa-linkedin"></i>
-                <a class="link-style" href="https://www.linkedin.com/in/shereen-abu-awwad/" target="_blank">my linkedin</a>
-            </div>
-            <div>
-                <i class="fa-solid fa-envelope"></i>
-                <a class="link-style" href="mailto:shereenaboawad1996@gmail.com" target="_blank">my email</a>
-            </div>
-         </div>
-    </div><!--end of contact me-->
-    <!--start of messgae-->
-     <div class="message-div" id="navigate-message">
-        <h2>Send Me A Message</h2>
-        <div>
-            <div class="name-email">
-                <label for="name">Name:</label>
-                <input type="text" id="name" name="name" placeholder="Your Name">
-                <label for="email">Email:</label>
-                <input type="email" id="email" name="email" placeholder="Your Email">
-            </div>
-            <div class="message-style">
-                <label for="message">Message:</label>
-                <textarea id="message" name="message" placeholder="Message" cols="51" rows="10"></textarea>
-            </div>
-            <button class="send">Send Message</button>
+
         </div>
-    </div><!--end of messgae-->
-        
-    <script src="main.js"></script>
+    </header>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero section-container" id="home">
+
+            <div class="hero-content">
+
+                <span class="eyebrow">
+                    HELLO, I'M SHEREEN
+                </span>
+
+                <h1>
+                    Building Digital
+                    <span>Experiences</span>
+                    That Matter.
+                </h1>
+
+                <p class="hero-description">
+                    I'm Shereen Abu Awwad, a Full Stack Developer
+                    with a background in Computer Engineering.
+                    I enjoy transforming complex problems into
+                    practical, user-friendly web applications,
+                    with a particular passion for backend development.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary">
+                        View My Work
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="mailto:shereenaboawad1996@gmail.com"
+                       class="btn btn-outline">
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="hero-socials">
+                    <a href="https://github.com/shereenmaher"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/shereen-abu-awwad/"
+                       target="_blank" rel="noopener noreferrer"
+                       aria-label="LinkedIn">
+                        <i class="fa-brands fa-linkedin-in"></i>
+                    </a>
+
+                    <a href="mailto:shereenaboawad1996@gmail.com"
+                       aria-label="Email">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <div class="image-decoration"></div>
+
+                <img src="./statics/shereen.png"
+                     alt="Portrait of Shereen Abu Awwad">
+
+                <div class="image-label">
+                    <span class="status-dot"></span>
+                    Full Stack Developer
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about section-padding" id="about">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="section-tag">GET TO KNOW ME</span>
+                    <h2>About <span>Me</span></h2>
+                </div>
+
+                <div class="about-content">
+
+                    <div class="about-text">
+                        <h3>
+                            Passionate about building
+                            meaningful solutions through code.
+                        </h3>
+
+                        <p>
+                            I'm a Computer Engineering graduate and
+                            Full Stack Developer with hands-on experience
+                            building web applications using Python,
+                            Django, JavaScript, HTML, and CSS.
+                        </p>
+
+                        <p>
+                            Through individual and collaborative projects,
+                            I've gained experience in database design,
+                            API integration, authentication, and
+                            developing complete web application workflows.
+                        </p>
+
+                        <p>
+                            While I enjoy working across the full stack,
+                            I'm especially interested in backend
+                            development, where I can focus on logic,
+                            problem-solving, and creating reliable systems.
+                        </p>
+                    </div>
+
+                    <div class="about-highlights">
+
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-code"></i>
+                            <h4>Clean Code</h4>
+                            <p>Readable and maintainable solutions.</p>
+                        </div>
+
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-database"></i>
+                            <h4>Backend Focus</h4>
+                            <p>Business logic, APIs, and databases.</p>
+                        </div>
+
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <h4>Problem Solving</h4>
+                            <p>Turning ideas into working applications.</p>
+                        </div>
+
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-people-group"></i>
+                            <h4>Collaboration</h4>
+                            <p>Building and learning with teams.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS SECTION -->
+        <section class="skills section-padding" id="skills">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="section-tag">WHAT I WORK WITH</span>
+                    <h2>Technical <span>Skills</span></h2>
+                    <p>
+                        Technologies and tools I've worked with
+                        while building web applications.
+                    </p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <div class="skill-category">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+
+                        <h3>Frontend</h3>
+
+                        <div class="skill-tags">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Bootstrap</span>
+                            <span>jQuery</span>
+                            <span>Responsive Design</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-server"></i>
+                        </div>
+
+                        <h3>Backend</h3>
+
+                        <div class="skill-tags">
+                            <span>Python</span>
+                            <span>Django</span>
+                            <span>Flask</span>
+                            <span>REST APIs</span>
+                            <span>Authentication</span>
+                            <span>Django ORM</span>
+                        </div>
+                    </div>
+
+                    <div class="skill-category">
+                        <div class="category-icon">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+
+                        <h3>Database & Tools</h3>
+
+                        <div class="skill-tags">
+                            <span>MySQL</span>
+                            <span>SQLite</span>
+                            <span>Git</span>
+                            <span>GitHub</span>
+                            <span>AWS EC2</span>
+                            <span>VS Code</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section class="projects section-padding" id="projects">
+
+            <div class="section-container">
+
+                <div class="section-heading">
+                    <span class="section-tag">MY RECENT WORK</span>
+                    <h2>Featured <span>Projects</span></h2>
+                    <p>
+                        A selection of projects showcasing my
+                        development skills and problem-solving approach.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- WHERE'S MY BOX -->
+                    <article class="project-card">
+
+                        <div class="project-visual shipping-visual">
+                            <i class="fa-solid fa-ship"></i>
+                            <span class="project-number">01 / FEATURED</span>
+                        </div>
+
+                        <div class="project-info">
+
+                            <div class="project-type">
+                                FULL STACK WEB APPLICATION
+                            </div>
+
+                            <h3>Where's My Box</h3>
+
+                            <p>
+                                A container shipment tracking system
+                                designed to help businesses monitor
+                                shipments, track estimated arrival dates,
+                                and manage logistics information.
+                            </p>
+
+                            <ul class="project-features">
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Shipment tracking through API integration
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Status and ETA change history
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Shipment costs and document management
+                                </li>
+                            </ul>
+
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>Django</span>
+                                <span>REST API</span>
+                                <span>SQLite</span>
+                                <span>AWS</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <!-- GitHub Repository -->
+                                <a href="https://github.com/shereenmaher/Solo-Projects/tree/main/container_tracker"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i>
+                                    View Code
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                                <!-- Live Demo -->
+                                <a href="http://18.197.9.208/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Live Demo
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- DAWWERHA -->
+                    <article class="project-card">
+
+                        <div class="project-visual recycling-visual">
+                            <i class="fa-solid fa-recycle"></i>
+                            <span class="project-number">02 / FEATURED</span>
+                        </div>
+
+                        <div class="project-info">
+
+                            <div class="project-type">
+                                AI-POWERED GROUP PROJECT
+                            </div>
+
+                            <h3>Dawwerha</h3>
+
+                            <p>
+                                An AI-powered recycling platform that
+                                helps users identify recyclable materials
+                                through image scanning and connect with
+                                recycling collectors.
+                            </p>
+
+                            <ul class="project-features">
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    AI-powered material identification
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Recycling bag and pickup requests
+                                </li>
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    Collector dashboards and request management
+                                </li>
+                            </ul>
+
+                            <div class="project-tech">
+                                <span>Python</span>
+                                <span>Django</span>
+                                <span>Gemini AI</span>
+                                <span>JavaScript</span>
+                                <span>Bootstrap</span>
+                            </div>
+
+                            <div class="project-links">
+
+                                <!-- GitHub Repository -->
+                                <a href="https://github.com/shereenmaher/Dawerha-Group-Project"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-brands fa-github"></i>
+                                    View Code
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                </a>
+
+                                <!-- Live Demo -->
+                                <a href="https://13.60.208.112.sslip.io/"
+                                   target="_blank"
+                                   rel="noopener noreferrer">
+                                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                                    Live Demo
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section class="contact section-padding" id="contact">
+
+            <div class="section-container">
+
+                <div class="contact-content">
+
+                    <span class="section-tag">LET'S CONNECT</span>
+
+                    <h2>
+                        Have an idea?
+                        <span>Let's Talk.</span>
+                    </h2>
+
+                    <p>
+                        I'm always interested in connecting with
+                        developers, exploring opportunities, and
+                        working on meaningful projects.
+                        Feel free to reach out!
+                    </p>
+
+                    <a href="mailto:shereenaboawad1996@gmail.com"
+                       class="btn btn-primary contact-btn">
+                        <i class="fa-solid fa-envelope"></i>
+                        Send Me an Email
+                    </a>
+
+                    <div class="contact-socials">
+
+                        <a href="https://github.com/shereenmaher"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-github"></i>
+                            GitHub
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/shereen-abu-awwad/"
+                           target="_blank" rel="noopener noreferrer">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                            LinkedIn
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="section-container footer-content">
+
+            <a href="#home" class="logo">
+                Shereen<span>.</span>
+            </a>
+
+            <p>
+                &copy; <span id="current-year"></span>
+                Shereen Abu Awwad. All rights reserved.
+            </p>
+
+            <a href="#home" class="back-to-top">
+                Back to Top
+                <i class="fa-solid fa-arrow-up"></i>
+            </a>
+
+        </div>
+
+    </footer>
+
 </body>
 </html>

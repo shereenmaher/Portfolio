@@ -1,63 +1,102 @@
-/*dark/light mode*/
-function myFunction() {
-   var element = document.body;
-   element.classList.toggle("dark-mode");
+
+// ==========================
+// DARK / LIGHT MODE
+// ==========================
+
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = themeToggle.querySelector("i");
+
+// Read the previously selected theme
+const savedTheme = localStorage.getItem("portfolio-theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
 }
 
-/*navigte to about section */
-var aboutLink = document.getElementById("about-link");
-var aboutSection = document.getElementById("navigate-about");
+// Update the theme icon
+function updateThemeIcon() {
+    const isDark = document.body.classList.contains("dark-mode");
 
-aboutLink.addEventListener("click", function () {
-    aboutSection.scrollIntoView({
-        behavior: "smooth"
+    themeIcon.className = isDark
+        ? "fa-solid fa-sun"
+        : "fa-solid fa-moon";
+
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+}
+
+updateThemeIcon();
+
+// Toggle theme when the button is clicked
+themeToggle.addEventListener("click", function () {
+
+    document.body.classList.toggle("dark-mode");
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    localStorage.setItem(
+        "portfolio-theme",
+        isDark ? "dark" : "light"
+    );
+
+    updateThemeIcon();
+});
+
+
+// ==========================
+// MOBILE NAVIGATION
+// ==========================
+
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+const menuIcon = menuToggle.querySelector("i");
+
+function closeMenu() {
+    navLinks.classList.remove("active");
+    menuIcon.className = "fa-solid fa-bars";
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
+}
+
+menuToggle.addEventListener("click", function () {
+
+    navLinks.classList.toggle("active");
+
+    const isOpen = navLinks.classList.contains("active");
+
+    menuIcon.className = isOpen
+        ? "fa-solid fa-xmark"
+        : "fa-solid fa-bars";
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+    );
+});
+
+// Close mobile menu after selecting a section
+document.querySelectorAll(".nav-links a").forEach(function (link) {
+
+    link.addEventListener("click", function () {
+        closeMenu();
     });
+
 });
-/*navigte to skills section */
 
-var skillsLink = document.getElementById("skills-link");
-var skillsSection = document.getElementById("navigate-skills");
-
-skillsLink.addEventListener("click", function () {
-    skillsSection.scrollIntoView({
-        behavior: "smooth"
-    });
-});
-/*navigte to projects section */
-
-var projectsLink = document.getElementById("projects-link");
-var projectsSection = document.getElementById("navigate-projects");
-
-projectsLink.addEventListener("click", function () {
-    projectsSection.scrollIntoView({
-        behavior: "smooth"
-    });
-});
-/*navigte to contact section */
-
-var contactLink = document.getElementById("contact-link");
-var contactSection = document.getElementById("navigate-contact");
-
-contactLink.addEventListener("click", function () {
-    contactSection.scrollIntoView({
-        behavior: "smooth"
-    });
-});
-/*navigte to message section */
-
-var messageLink = document.getElementById("message-link");
-var messageSection = document.getElementById("navigate-message");
-
-messageLink.addEventListener("click", function () {
-    messageSection.scrollIntoView({
-        behavior: "smooth"
-    });
-});
-/*alert send message button */
-$(document).ready(function(){
-  $(".send").click(function(){
-    alert("Thank you for reaching out. We will get back to you as soon as possible");
-  });
+// Close the menu with Escape
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
 });
 
 
+// ==========================
+// FOOTER YEAR
+// ==========================
+
+document.getElementById("current-year").textContent =
+    new Date().getFullYear();
